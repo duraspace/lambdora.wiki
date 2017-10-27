@@ -1,0 +1,42 @@
+# EC2 Server Setup
+
+1. Launch new Ubuntu 16.04 EC2 instance
+    * 50GB space
+    * Minimally open port 3000 (Rails port) and 8983 (Solr port)
+1. Install base prerequisites
+    ```
+    sudo apt-get -y update && sudo apt-get -y upgrade
+    sudo apt-get -y install build-essential
+    sudo apt-get -y install wget curl unzip
+    ```
+1. Install Java 8
+    ```
+    sudo apt-get install --yes default-jdk
+    ```
+1. Install Ruby, Rails, Imagemagick, Redis, etc
+    ```
+    sudo apt-get -y install imagemagick libreadline-dev libyaml-dev libsqlite3-dev nodejs zlib1g-dev libsqlite3-dev redis-server
+    sudo apt-get -y install ruby ruby-dev
+    sudo gem install bundler rails --no-ri --no-rdoc
+    ```
+1. Install Postgres & setup "ubuntu" as a superuser
+    ```
+    sudo apt-get -y install postgresql-common postgresql libpq-dev
+    sudo -u postgres createuser ubuntu --superuser
+    ```
+1. Install FITS (currently v1.0.5) and add to PATH
+    ```
+    curl http://projects.iq.harvard.edu/files/fits/files/fits-1.0.5.zip -o fits.zip
+    unzip fits.zip
+    chmod a+x fits-1.0.5/*.sh
+    echo "PATH=\${PATH}:$HOME/fits-1.0.5" >> .bashrc
+    rm fits.zip
+    ```
+1. Install Hyku (to `$HOME/hyku`), in default single-tenant & development mode
+    ```
+    git clone https://github.com/samvera-labs/hyku.git hyku
+    cd hyku
+    bundle install
+    bundle exec rake db:create
+    bundle exec rake db:migrate
+    ```
