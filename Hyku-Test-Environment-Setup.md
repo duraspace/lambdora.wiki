@@ -40,6 +40,18 @@
    sudo bash ./install_solr_service.sh solr-7.1.0.tgz
    ```
 
+1. Install Tomcat 8 (to `/etc/tomcat8`, `/var/lib/tomcat8`, and `/usr/share/tomcat8`)
+   ```
+   sudo apt-get install tomcat8
+   ```
+
+1. Install Fedora 4
+   ```
+   cd /var/lib/tomcat8/webapps/
+   sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.4/fcrepo-webapp-4.7.4.war
+   sudo service tomcat8 restart
+   ```
+
 1. Install Hyku (to `$HOME/hyku`), in default single-tenant & development mode
     ```
     git clone https://github.com/samvera-labs/hyku.git hyku
