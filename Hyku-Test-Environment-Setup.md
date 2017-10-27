@@ -62,6 +62,7 @@
     ```
 1. Startup Hyku to test it out
     ```
-    rake hydra:server
+    # rake hydra:server
+    SOLR_URL="http://127.0.0.1:8983/solr/hydra-development" FEDORA_URL="http://127.0.0.1:8984/rest/" RAILS_SERVE_STATIC_FILES=1 RAILS_ENV=test bundle exec rails server -b 0.0.0.0 -p 3000
     ```
 1. Visit `http://[ec2-server-url]:3000/` to see if it works!
