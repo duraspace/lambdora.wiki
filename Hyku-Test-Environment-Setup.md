@@ -54,6 +54,12 @@
    ```
    JAVA_OPTS="${JAVA_OPTS} -Dfcrepo.modeshape.configuration=classpath:/config/file-simple/repository.json"
    ```
+   * Create the default Fedora home directory (`/var/lib/tomcat8/fcrepo4-data/`) & give Tomcat permissions to it.
+   ```
+   cd /var/lib/tomcat8
+   sudo mkdir fcrepo4-data
+   sudo chown tomcat8:tomcat8 fcrepo4-data
+   ```
    * Finally, restart Tomcat.  Fedora should now be at `http://[ec2-server]:8080/fcrepo-webapp-4.7.4/rest/`
    ```
    sudo service tomcat8 restart
