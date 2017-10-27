@@ -49,6 +49,13 @@
    ```
    cd /var/lib/tomcat8/webapps/
    sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.4/fcrepo-webapp-4.7.4.war
+   ```
+   * Edit the `/etc/default/tomcat8` file and add this:
+   ```
+   JAVA_OPTS="${JAVA_OPTS} -Dfcrepo.modeshape.configuration=classpath:/config/file-simple/repository.json"
+   ```
+   * Finally, restart Tomcat.  Fedora should now be at `http://[ec2-server]:8080/fcrepo-webapp-4.7.4/rest/`
+   ```
    sudo service tomcat8 restart
    ```
 
