@@ -40,3 +40,8 @@
     bundle exec rake db:create
     bundle exec rake db:migrate
     ```
+1. Startup Hyku to test it out
+    ```
+    rake hydra:server
+    ```
+1. Visit http://[ec2-server-url]:3000/ to see if it works!
