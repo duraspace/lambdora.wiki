@@ -44,4 +44,4 @@
     ```
     rake hydra:server
     ```
-1. Visit http://[ec2-server-url]:3000/ to see if it works!
+1. Visit `http://[ec2-server-url]:3000/` to see if it works!
