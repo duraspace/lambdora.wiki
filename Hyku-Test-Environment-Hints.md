@@ -13,12 +13,20 @@ Just use the provided start/stop script to start/stop Hyku:
 ```
 # Start Hyku (on port 3000)
 ~/start-hyku
+
 # Stop Hyku
 ~/stop-hyku
 ```
 
 Afterwards, Hyku should be visible at:
 http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
+
+# Pointing Hyku at a different Fedora
+
+The Fedora being used by Hyku is configured in Hyku's [`/config/fedora.yml`](https://github.com/samvera-labs/hyku/blob/master/config/fedora.yml)
+
+* If you simply need to change the location of the Fedora, that can be achieved by updating the `FEDORA_URL` environment variable in our `~/start-hyku` script.  Simply edit that script, and change the value of `FEDORA_URL`.
+* If the Fedora requires authentication, the username/password can be found in the `/config/fedora.yml` configuration file.
 
 # Hyku, Fedora and Solr
 
