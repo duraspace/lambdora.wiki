@@ -1,4 +1,4 @@
-# Login to server
+# SSH to server
 
 All staff members should have SSH access (via your personal SSH key).
 ```
@@ -20,7 +20,12 @@ Just use the provided start/stop script to start/stop Hyku:
 Afterwards, Hyku should be visible at:
 http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
 
-# Fedora and Solr
+# Hyku, Fedora and Solr
+
+Hyku:
+* URL: http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
+* Installation Directory: `/home/ubuntu/hyku/`
+* Admin User: `sysadmin@duraspace.org` (For password, see our Slack channel)
 
 Fedora:
 * URL: http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:8080/fcrepo-webapp-4.7.4/rest/ 
