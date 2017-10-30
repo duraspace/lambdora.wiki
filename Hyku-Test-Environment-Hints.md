@@ -1,0 +1,35 @@
+# Login to server
+
+All staff members should have SSH access (via your personal SSH key).
+```
+ssh ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com
+```
+
+# Start / Stop Hyku
+
+NOTE: Fedora, Solr, and Postgres all start/stop automatically (on server boot). However, Hyku is currently a manual start/stop process.
+
+Just use the provided start/stop script to start/stop Hyku:
+```
+# Start Hyku (on port 3000)
+~/start-hyku
+# Stop Hyku
+~/stop-hyku
+```
+
+Afterwards, Hyku should be visible at:
+http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
+
+# Fedora and Solr
+
+Fedora:
+* URL: http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:8080/fcrepo-webapp-4.7.4/rest/ 
+* Data directory: `/var/lib/tomcat8/fcrepo4-data/`
+* Webapp: `/var/lib/tomcat8/webapps/fcrepo-webapp-4.7.4/`
+* Start/Stop via Tomcat:  `sudo service tomcat8 [start|stop|restart]`
+
+Solr:
+* URL: http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:8983/solr/
+* Installation directory: `/opt/solr/`
+* Data directory: `/var/solr/data/`
+* Start/Stop: `sudo service solr [start|stop|restart]`
