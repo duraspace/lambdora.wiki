@@ -79,7 +79,7 @@
 1. Create a Solr Collection/Core for Hyku (named `hyku-development`), as the `solr` user
     ```
     sudo -u solr bash -c '/opt/solr/bin/solr create -c hyku-development -d /home/ubuntu/hyku/solr/config -p 8983'
-    ``
+    ```
 1. Startup Hyku to test it out
     ```
     # rake hydra:server
