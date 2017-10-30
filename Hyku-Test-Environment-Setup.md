@@ -90,3 +90,19 @@
     ```
     SOLR_URL="http://127.0.0.1:8983/solr/hyku-development" FEDORA_URL="http://127.0.0.1:8080/fcrepo-webapp-4.7.4/rest/" bundle exec rake hyrax:default_admin_set:create
     ```
+1. Optionally, create start/stop scripts
+   * Here's a very simple `start-hyku` script, based on the above setup:
+   ```
+   #!/bin/sh
+   cd $HOME/hyku
+   # Start Rails server on port 3000, using provided Solr and Fedora URLs
+   # Logs to ~/hyku/hyku.log
+   # Uses nohup to keep running even after logout
+   SOLR_URL="http://127.0.0.1:8983/solr/hyku-development" FEDORA_URL="http://127.0.0.1:8080/fcrepo-webapp-4.7.4/rest/" nohup bundle exec rails server -b 0.0.0.0 -p 3000 > hyku.log 2>&1 &
+   ```
+   * Here's a very simple `stop-hyku` script, which just kills whatever is running on port 3000:
+   ```
+   #!/bin/sh
+   # To stop Hyku, we kill whatever process is running on port 3000
+   kill -9 $(lsof -i tcp:3000 -t)
+   ```
