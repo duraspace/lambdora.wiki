@@ -27,7 +27,7 @@ http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
 2. `cd ~/hyku/`
 3. Run this command:
 ```
-SOLR_URL="http://127.0.0.1:8983/solr/hyku-development" FEDORA_URL="http://127.0.0.1:8080/fcrepo-webapp-4.7.4/rest/" bundle exec rake hyrax:default_admin_set:create
+SOLR_URL="http://127.0.0.1:8983/solr/hyku-development" FEDORA_URL="https://j4gyokyqc1.execute-api.us-east-1.amazonaws.com/dev/" bundle exec rake hyrax:default_admin_set:create
 ```
 
 # Pointing Hyku at a different Fedora
