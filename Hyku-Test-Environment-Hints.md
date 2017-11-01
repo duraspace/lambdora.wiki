@@ -19,7 +19,7 @@ Just use the provided start/stop script to start/stop Hyku:
 ```
 
 Afterwards, Hyku should be visible at:
-http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
+http://ec2-34-230-187-85.compute-1.amazonaws.com:3000/
 
 # Creating the default Admin Set (in Fedora)
 
