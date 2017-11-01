@@ -21,6 +21,15 @@ Just use the provided start/stop script to start/stop Hyku:
 Afterwards, Hyku should be visible at:
 http://ubuntu@ec2-34-230-187-85.compute-1.amazonaws.com:3000/
 
+# Creating the default Admin Set (in Fedora)
+
+1. SSH into the server
+2. `cd ~/hyku/`
+3. Run this command:
+```
+SOLR_URL="http://127.0.0.1:8983/solr/hyku-development" FEDORA_URL="http://127.0.0.1:8080/fcrepo-webapp-4.7.4/rest/" bundle exec rake hyrax:default_admin_set:create
+```
+
 # Pointing Hyku at a different Fedora
 
 The Fedora being used by Hyku is configured in Hyku's [`/config/fedora.yml`](https://github.com/samvera-labs/hyku/blob/master/config/fedora.yml)
