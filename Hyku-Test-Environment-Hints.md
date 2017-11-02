@@ -55,3 +55,14 @@ Solr:
 * Installation directory: `/opt/solr/`
 * Data directory: `/var/solr/data/`
 * Start/Stop: `sudo service solr [start|stop|restart]`
+
+
+# Debugging Tips
+
+## Clearing out the Solr index
+
+SSH into the server (or run remotely by replacing `localhost` with the server name) and run:
+
+```
+curl http://localhost:8983/solr/hyku-development/update?commit=true -H "Content-Type: text/xml" --data-binary '<delete><query>*:*</query></delete>'
+```
