@@ -59,10 +59,25 @@ Solr:
 
 # Debugging Tips
 
-## Clearing out the Solr index
+## Clearing out data
+
+### Clearing the Solr index
 
 SSH into the server (or run remotely by replacing `localhost` with the server name) and run:
 
 ```
 curl http://localhost:8983/solr/hyku-development/update?commit=true -H "Content-Type: text/xml" --data-binary '<delete><query>*:*</query></delete>'
 ```
+
+### Clearing the Postgres database
+
+1. SSH into the server
+2. `~/stop-hyku`
+3. `cd ~/hyku`
+4. `bundle exec rake db:drop db:create db:migrate`
+5. `~/start-hyku`
+6. You will need to recreate the default Admin user, by simply registering a new account in the Hyku UI (the first registered account is given admin privileges).
+
+### Clearing out DynamoDB
+
+Simply visit the DynamoDB UI, select all items and select "Delete" from the Actions.
