@@ -25,9 +25,9 @@ Everything is spun up by the [Serverless.com toolkit](https://serverless.com/). 
 * It sends requests to Lambda functions (written in Java)
 * Data sent to Fedora is stored in DynamoDB. Our DynamoDB schema is defined in the serverless.yml config. It is a single table (with two indexes) having 5 columns: `resource_name`, `rdf_triple`, `rdf_subject`, `rdf_predicate`, `rdf_object`
 
-# Build & Deploy
-
 # Testing the Implementation
+
+A [`basic-test.sh`](https://github.com/duraspace/lambdora/blob/master/scripts/basic-tests.sh) shell script is provided which performs some basic Fedora-level tests (via `curl`). This script can be used to test that very basic Fedora requests are functioning properly.
 
 # Current Status
 
