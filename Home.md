@@ -41,3 +41,4 @@ As of the latest commit ( the application can be built (using Gradle) and deploy
 1. The LDP specified "Link" headers are not returned on GET and HEAD requests.
 1. Direct and Indirect containers
 1. Authorization, authentication, Versioning, Resource DELETE, Resource PUT, and PATCH.
+1. Autocreation of non-existent parent containers on resource creation.
