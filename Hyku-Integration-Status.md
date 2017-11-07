@@ -1,6 +1,9 @@
 
 As of: 2017-11-07 20:10:00 UTC 
+
 After a final round of troubleshooting, the following details were captured:
+
+At this point the Hyku application has been pointed to Lambdora as a Fedora alternative. The default Admin Set can be created using the rake task which exists for this purpose in Hyku. That Admin Set will show up in the UI and is functional. However, creating an Admin Set which is not the default, through the UI, fails. This appears to be a failure not during creation, but during display.
 
 1. The AdminSet creation process from the UI seems to result in equivalent triples.  Those triples get stored properly in DynamoDB, and are accessible via GET, e.g. https://627cys77vl.execute-api.us-east-1.amazonaws.com/dev/dev/abab7f63-5a3e-44f0-8a65-01133ecc7057
 1. I see no significant difference in triples from that UI created AdminSet and the "default" (created by the rake command): https://627cys77vl.execute-api.us-east-1.amazonaws.com/dev/dev/ad/mi/n_/se/admin_set/default
