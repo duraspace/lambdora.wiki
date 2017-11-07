@@ -36,9 +36,12 @@ This project began as a sprint conducted by DuraSpace technical staff which took
 As of the latest commit the application can be built (using Gradle) and deployed (using Serverless) to AWS. When deployed, the API endpoint supports the POST operation to add a resource and the GET and HEAD operations to retrieve information about a resource. The exception to this is that binary content is not yet supported. The creation of containers has been tested and shown to work with some caveats (see tickets). The creation of resources which point to external binary is close, but not quite ready.  Required response headers and content type handling is not yet in place.
 
 ## What works?
-1. GET, HEAD, and POST on basic containers.
+1. GET, HEAD, and POST on basic Fedora containers.
+1. When Hyku is hooked up to Lambdora, creation of the "default" AdminSet works (via rake task only).
+
 ## What doesn't work
 1. The LDP specified "Link" headers are not returned on GET and HEAD requests.
 1. Direct and Indirect containers
 1. Authorization, authentication, Versioning, Resource DELETE, Resource PUT, and PATCH.
 1. Autocreation of non-existent parent containers on resource creation.
+1. Creation of (Hyku) AdminSets from the Hyku UI, see https://github.com/duraspace/lambdora/issues/59
