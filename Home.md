@@ -30,6 +30,13 @@ Everything is spun up by the [Serverless.com toolkit](https://serverless.com/). 
 # Testing the Implementation
 
 # Current Status
-## What works?
-## What doesn't yet work?
 
+This project began as a sprint conducted by DuraSpace technical staff which took place October 23 - November 3, 2017. The purpose of the project is to create an implementation of the Fedora API Specification which is cloud-native (that cloud being AWS) and that can be used to provide a performant back-end for Hyku deployments.
+
+As of the end of the sprint, the application could be built (using Gradle) and deployed (using Serverless) to AWS. When deployed, the API endpoint supports the PUT operation to add a resource and the GET and HEAD operations to retrieve information about a resource. The exception to this is that binary content is not yet supported. The creation of containers has been tested and shown to work. The creation of resources which point to external binary content *should* work, but this has not been tested.
+
+## What works?
+0. GET, HEAD, and POST on basic containers.
+## What doesn't work
+0. The LDP specified "Link" headers are not returned on GET and HEAD requests.
+0. Authorization, authentication, Versioning, Resource DELETE, Resource PUT, and PATCH.
