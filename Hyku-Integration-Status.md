@@ -1,9 +1,5 @@
-This project began as a sprint conducted by DuraSpace technical staff which took place October 23 - November 3, 2017. The purpose of the project is to create an implementation of the Fedora API Specification which is cloud-native (that cloud being AWS) and that can be used to provide a performant back-end for Hyku deployments.
 
-As of the end of the sprint, the application could be built (using Gradle) and deployed (using Serverless) to AWS. When deployed, the API endpoint supports the PUT operation to add a resource and the GET and HEAD operations to retrieve information about a resource. The exception to this is that binary content is not yet supported. The creation of containers has been tested and shown to work. The creation of resources which point to external binary content *should* work, but this has not been tested.
-
-In terms of the integration with Hyku, a Hyku application has been pointed to Lambdora as a Fedora replacement. The default Admin Set can be created using the rake task which exists for this purpose in Hyku. That Admin Set will show up in the UI and is functional. However, creating an Admin Set which is not the default, through the UI, fails. This appears to be a failure not during creation, but during display.
-
+As of: 2017-11-07 20:10:00 UTC 
 After a final round of troubleshooting, the following details were captured:
 
 1. The AdminSet creation process from the UI seems to result in equivalent triples.  Those triples get stored properly in DynamoDB, and are accessible via GET, e.g. https://627cys77vl.execute-api.us-east-1.amazonaws.com/dev/dev/abab7f63-5a3e-44f0-8a65-01133ecc7057
